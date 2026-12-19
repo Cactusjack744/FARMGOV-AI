@@ -31,8 +31,8 @@
 
     const count = (s) => all.filter((x) => x.res.status === s).length;
     const soon = all.filter((x) => Eligibility.isClosingSoon(x.opp.deadline)).length;
-    const stat = (n, label, cls) => '<div class="rounded-2xl border p-4 text-center ' + cls + '"><div class="text-2xl sm:text-3xl font-extrabold">' + n +
-      '</div><div class="text-xs sm:text-sm font-medium">' + label + '</div></div>';
+    const stat = (n, label, cls) => '<div class="rounded-2xl border p-2.5 sm:p-4 text-center min-w-0 ' + cls + '"><div class="text-2xl sm:text-3xl font-extrabold">' + n +
+      '</div><div class="text-[11px] sm:text-sm font-medium leading-tight break-words">' + label + '</div></div>';
     $('dash-stats').innerHTML = stat(count('eligible'), t('s_eligible'), 'bg-green-50 border-green-200 text-green-800') +
       stat(count('missing'), t('s_missing'), 'bg-amber-50 border-amber-200 text-amber-800') +
       stat(soon, t('s_soon'), 'bg-red-50 border-red-200 text-red-800');
@@ -40,7 +40,7 @@
     $('dash-tabs').innerHTML = TABS.map((tb) => {
       const n = tb[0] === 'all' ? all.length : count(tb[0]);
       const on = state.filter === tb[0];
-      return '<button data-action="tab" data-id="' + tb[0] + '" class="text-sm font-medium rounded-full px-4 py-1.5 border ' +
+      return '<button data-action="tab" data-id="' + tb[0] + '" class="shrink-0 whitespace-nowrap text-sm font-medium rounded-full px-4 py-1.5 border ' +
         (on ? 'bg-brand-600 text-white border-brand-600' : 'bg-white border-stone-300 hover:bg-stone-100') + '">' + t(tb[1]) + ' (' + n + ')</button>';
     }).join('');
   }
