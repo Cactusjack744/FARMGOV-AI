@@ -1,0 +1,26 @@
+/* FarmGov AI — small custom styles on top of Tailwind CDN */
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+/* Page sections: only one visible at a time */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Skeleton loading */
+.skeleton { background: linear-gradient(90deg, #e7e5e4 25%, #f5f5f4 50%, #e7e5e4 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: .75rem; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Spinner */
+.spinner { width: 1.1rem; height: 1.1rem; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Toast */
+#toast { transition: opacity .25s, transform .25s; }
+#toast.hidden-toast { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+/* Form focus */
+.field { width: 100%; border: 1px solid #d6d3d1; border-radius: .75rem; padding: .6rem .8rem; background: #fff; font-size: .95rem; }
+.field:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+.field.invalid { border-color: #dc2626; }
+.err { color: #dc2626; font-size: .8rem; margin-top: .25rem; }
