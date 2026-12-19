@@ -38,14 +38,16 @@
         <label for="lang-select" class="sr-only">Language</label>
         <i data-lucide="languages" class="h-4 w-4 text-stone-500"></i>
         <select id="lang-select" class="text-sm border border-stone-300 rounded-lg px-2 py-1 bg-white max-w-[7.5rem] sm:max-w-[10rem]"></select>
-        <button id="nav-toggle" class="xl:hidden p-2 rounded-lg hover:bg-stone-100 hidden" aria-label="Menu">
-          <i data-lucide="menu" class="h-6 w-6"></i>
+        <button id="nav-logout-m" data-action="logout" class="xl:hidden hidden p-2 rounded-lg text-red-700 hover:bg-red-50" aria-label="Log out">
+          <i data-lucide="log-out" class="h-5 w-5"></i>
         </button>
       </div>
     </div>
-    <div id="nav-mobile"
-      class="xl:hidden hidden border-t border-stone-200 px-4 py-2 flex-col gap-1 text-sm font-medium max-h-[70vh] overflow-y-auto bg-white"></div>
   </header>
+
+  <!-- Bottom tab bar (phones and tablets, shown after login; rendered by js/app.js) -->
+  <nav id="bottom-nav" aria-label="Main"
+    class="xl:hidden hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]"></nav>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
@@ -283,12 +285,12 @@
 
   <!-- Toast -->
   <div id="toast"
-    class="hidden-toast fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] text-center bg-stone-900 text-white text-sm rounded-xl px-4 py-2 shadow-lg">
+    class="hidden-toast fixed bottom-24 xl:bottom-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] text-center bg-stone-900 text-white text-sm rounded-xl px-4 py-2 shadow-lg">
   </div>
 
   <!-- Footer -->
   <footer class="border-t border-stone-200 bg-white mt-8">
-    <div class="max-w-6xl mx-auto px-4 pt-5 pb-24 sm:pb-5 text-xs text-stone-500 text-center space-y-2">
+    <div class="max-w-6xl mx-auto px-4 pt-5 pb-28 xl:pb-5 text-xs text-stone-500 text-center space-y-2">
       <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
         class="h-10 w-10 rounded-full object-contain bg-white border border-stone-200 mx-auto" />
       <p data-i18n-html="foot1"><b>FarmGov AI</b> — hackathon prototype built with an AI agent. Demo data only; all
@@ -312,6 +314,7 @@
   <script src="js/i18n2-ha.js"></script>
   <script src="js/i18n2-ig.js"></script>
   <script src="js/i18n2-pcm.js"></script>
+  <script src="js/i18n3.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/eligibility.js"></script>
   <script src="js/ui.js"></script>

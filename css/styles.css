@@ -15,6 +15,21 @@ h1, h2, h3, p { overflow-wrap: anywhere; }         /* long words/translations wr
   .card-actions > button { width: 100%; padding-top: .55rem; padding-bottom: .55rem; }
   .field { font-size: 1rem; }                      /* 16px stops iOS zooming into inputs */
 }
+/* Grid/flex children may shrink below their content width - this stops content being clipped on narrow screens */
+.grid > *, .flex > * { min-width: 0; }
+.field, select, input, textarea { max-width: 100%; }
+
+/* Bottom tab bar (phones/tablets): one full screen per tab, "Ask AI" button sits above the bar */
+.has-tabs .chat-fab-pos { bottom: 4.75rem; }
+@media (min-width: 1280px) { .has-tabs .chat-fab-pos { bottom: 1rem; } }
+.tab-item { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: .45rem .15rem; font-size: 10px; line-height: 1.1; text-align: center; color: #57534e; position: relative; min-width: 0; }
+.tab-item span.tab-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-item.active { color: #166534; font-weight: 700; }
+.tab-item.active::before { content: ''; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 0 0 3px 3px; background: #16a34a; }
+.tab-badge { position: absolute; top: 3px; left: calc(50% + 6px); background: #16a34a; color: #fff; font-size: 9px; font-weight: 700;
+  border-radius: 9999px; min-width: 15px; height: 15px; line-height: 15px; padding: 0 4px; }
+
 /* Tap-friendly controls on touch screens */
 @media (pointer: coarse) { button, select, a.rounded-lg { min-height: 40px; } }
 
