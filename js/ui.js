@@ -106,7 +106,7 @@ const UI = (function () {
       '<p class="text-sm text-stone-700 mt-3 flex-1">' + esc(opp.description) + '</p>' +
       '<p class="text-xs mt-3">' + deadlineHTML(opp.deadline) + '</p>' +
       '<div data-why="' + opp.id + '" class="' + (whyOpen ? '' : 'hidden ') + 'mt-3 border rounded-xl p-3 ' + tone + '">' + reasonsHTML(result) + '</div>' +
-      '<div class="mt-4 flex flex-wrap gap-2">' +
+      '<div class="card-actions mt-4 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">' +
         '<button data-action="why" data-id="' + opp.id + '" class="inline-flex items-center gap-1 text-sm font-medium border border-stone-300 rounded-lg px-3 py-1.5 hover:bg-stone-100">' + icon('lightbulb') + t('see_why') + '</button>' +
         '<button data-action="details" data-id="' + opp.id + '" class="inline-flex items-center gap-1 text-sm font-medium border border-stone-300 rounded-lg px-3 py-1.5 hover:bg-stone-100">' + icon('file-text') + t('view_details') + '</button>' +
         '<button data-action="save" data-id="' + opp.id + '" class="inline-flex items-center gap-1 text-sm font-medium rounded-lg px-3 py-1.5 ' +
