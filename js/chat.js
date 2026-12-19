@@ -14,7 +14,7 @@ const Chat = (function () {
     wrap.innerHTML =
       '<button id="chat-fab" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-full px-4 py-3 shadow-lg">' +
         UI.icon('message-circle', 'h-5 w-5') + '<span id="chat-fab-label"></span></button>' +
-      '<section id="chat-panel" class="hidden fixed z-40 bottom-4 right-4 w-[calc(100vw-2rem)] sm:w-96 h-[32rem] max-h-[80vh] bg-white border border-stone-200 rounded-2xl shadow-2xl flex-col overflow-hidden" aria-label="FarmGov AI chat">' +
+      '<section id="chat-panel" class="hidden fixed z-40 bottom-4 right-4 w-[calc(100vw-2rem)] sm:w-96 h-[32rem] max-h-[calc(100dvh-2rem)] bg-white border border-stone-200 rounded-2xl shadow-2xl flex-col overflow-hidden" aria-label="FarmGov AI chat">' +
         '<header class="bg-brand-700 text-white px-3 py-2 flex items-center gap-2">' +
           UI.icon('bot', 'h-5 w-5') + '<strong id="chat-title" class="flex-1 text-sm"></strong>' +
           '<select id="chat-lang" class="text-xs text-stone-800 rounded-md px-1 py-1" aria-label="Language"></select>' +
