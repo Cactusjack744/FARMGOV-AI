@@ -2,6 +2,22 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 
+/* ---------- Responsiveness helpers ---------- */
+body { overflow-x: hidden; }                       /* never allow sideways page scroll */
+img { max-width: 100%; }
+h1, h2, h3, p { overflow-wrap: anywhere; }         /* long words/translations wrap instead of overflowing */
+/* Filter tabs: swipeable row on phones, hidden scrollbar */
+.tabs-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+/* Card action buttons: centred content, full cell width in the 2-column mobile grid */
+.card-actions > button { justify-content: center; text-align: center; }
+@media (max-width: 639px) {
+  .card-actions > button { width: 100%; padding-top: .55rem; padding-bottom: .55rem; }
+  .field { font-size: 1rem; }                      /* 16px stops iOS zooming into inputs */
+}
+/* Tap-friendly controls on touch screens */
+@media (pointer: coarse) { button, select, a.rounded-lg { min-height: 40px; } }
+
 /* Page sections: only one visible at a time */
 .page { display: none; }
 .page.active { display: block; animation: fadeIn .25s ease; }
