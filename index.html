@@ -33,18 +33,18 @@
           class="h-9 w-9 rounded-full object-contain bg-white border border-stone-200" />
         FarmGov AI
       </a>
-      <nav id="nav-links" class="hidden md:flex items-center gap-1 text-sm font-medium"></nav>
+      <nav id="nav-links" class="hidden xl:flex items-center gap-1 text-sm font-medium"></nav>
       <div class="flex items-center gap-1">
         <label for="lang-select" class="sr-only">Language</label>
         <i data-lucide="languages" class="h-4 w-4 text-stone-500"></i>
-        <select id="lang-select" class="text-sm border border-stone-300 rounded-lg px-2 py-1 bg-white max-w-[9rem]"></select>
-        <button id="nav-toggle" class="md:hidden p-2 rounded-lg hover:bg-stone-100 hidden" aria-label="Menu">
+        <select id="lang-select" class="text-sm border border-stone-300 rounded-lg px-2 py-1 bg-white max-w-[7.5rem] sm:max-w-[10rem]"></select>
+        <button id="nav-toggle" class="xl:hidden p-2 rounded-lg hover:bg-stone-100 hidden" aria-label="Menu">
           <i data-lucide="menu" class="h-6 w-6"></i>
         </button>
       </div>
     </div>
     <div id="nav-mobile"
-      class="md:hidden hidden border-t border-stone-200 px-4 py-2 flex-col gap-1 text-sm font-medium"></div>
+      class="xl:hidden hidden border-t border-stone-200 px-4 py-2 flex-col gap-1 text-sm font-medium max-h-[70vh] overflow-y-auto bg-white"></div>
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
@@ -79,7 +79,7 @@
               official Kwara State Government website.</span></p>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 p-6">
+        <div class="order-first lg:order-none bg-white rounded-2xl shadow-lg border border-stone-200 p-4 sm:p-6">
           <div class="flex items-center gap-3">
             <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
               class="h-12 w-12 rounded-full object-contain bg-white border border-stone-200" />
@@ -187,7 +187,7 @@
             <select id="p-language" class="field"></select>
           </div>
           <p id="profile-err" class="err sm:col-span-2 hidden"></p>
-          <div class="sm:col-span-2 flex gap-3">
+          <div class="sm:col-span-2 flex flex-wrap gap-3">
             <button type="submit"
               class="bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl px-5 py-2.5 inline-flex items-center gap-2"><i
                 data-lucide="save" class="h-4 w-4"></i><span data-i18n="save_profile">Save profile</span></button>
@@ -218,9 +218,9 @@
 
       <div id="dash-stats" class="grid grid-cols-3 gap-3 mt-5"></div>
 
-      <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-        <div id="dash-tabs" class="flex flex-wrap gap-2"></div>
-        <div class="relative sm:max-w-xs w-full">
+      <div class="mt-6 flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+        <div id="dash-tabs" class="tabs-scroll flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"></div>
+        <div class="relative lg:max-w-xs w-full">
           <i data-lucide="search" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"></i>
           <input id="dash-search" type="search" class="field pl-9" data-i18n-ph="search_ph" placeholder="Search programmes…" />
         </div>
@@ -283,12 +283,12 @@
 
   <!-- Toast -->
   <div id="toast"
-    class="hidden-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-sm rounded-xl px-4 py-2 shadow-lg">
+    class="hidden-toast fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] text-center bg-stone-900 text-white text-sm rounded-xl px-4 py-2 shadow-lg">
   </div>
 
   <!-- Footer -->
   <footer class="border-t border-stone-200 bg-white mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-5 text-xs text-stone-500 text-center space-y-2">
+    <div class="max-w-6xl mx-auto px-4 pt-5 pb-24 sm:pb-5 text-xs text-stone-500 text-center space-y-2">
       <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
         class="h-10 w-10 rounded-full object-contain bg-white border border-stone-200 mx-auto" />
       <p data-i18n-html="foot1"><b>FarmGov AI</b> — hackathon prototype built with an AI agent. Demo data only; all
