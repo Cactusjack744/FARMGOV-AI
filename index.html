@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FarmGov AI — Find Government Farm Grants in Kwara (Demo Prototype)</title>
+  <meta name="description"
+    content="FarmGov AI helps smallholder farmers in Kwara State check eligibility for agricultural grants, subsidies and programmes. Hackathon demo prototype." />
+  <link rel="icon" href="assets/kwara-logo.jpeg" />
+  <!-- Tailwind via CDN (needs internet on first load) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { brand: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' } } } } };
+  </script>
+  <!-- Lucide icons via CDN (needs internet on first load) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col">
+
+  <!-- Demo banner -->
+  <div class="bg-amber-100 text-amber-900 text-xs sm:text-sm text-center py-1.5 px-3">
+    <span data-i18n-html="demo_banner"><strong>DEMO PROTOTYPE</strong> — sample data is fictional. Do not enter real personal information.</span>
+  </div>
+
+  <!-- Navbar (links are rendered by js/app.js depending on login state) -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="#/" class="flex items-center gap-2 font-bold text-brand-800 text-lg shrink-0">
+        <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+          class="h-9 w-9 rounded-full object-contain bg-white border border-stone-200" />
+        FarmGov AI
+      </a>
+      <nav id="nav-links" class="hidden md:flex items-center gap-1 text-sm font-medium"></nav>
+      <div class="flex items-center gap-1">
+        <label for="lang-select" class="sr-only">Language</label>
+        <i data-lucide="languages" class="h-4 w-4 text-stone-500"></i>
+        <select id="lang-select" class="text-sm border border-stone-300 rounded-lg px-2 py-1 bg-white max-w-[9rem]"></select>
+        <button id="nav-toggle" class="md:hidden p-2 rounded-lg hover:bg-stone-100 hidden" aria-label="Menu">
+          <i data-lucide="menu" class="h-6 w-6"></i>
+        </button>
+      </div>
+    </div>
+    <div id="nav-mobile"
+      class="md:hidden hidden border-t border-stone-200 px-4 py-2 flex-col gap-1 text-sm font-medium"></div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ============ LANDING / LOGIN ============ -->
+    <section id="page-landing" class="page">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+              class="h-16 w-16 rounded-full object-contain bg-white border border-stone-200 shadow-sm" />
+            <span class="inline-block text-xs font-semibold bg-brand-100 text-brand-800 rounded-full px-3 py-1"
+              data-i18n="land_badge">For smallholder farmers in Kwara State, Nigeria</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-900 leading-tight" data-i18n="land_h1">Find farm
+            grants and subsidies you actually qualify for.</h1>
+          <p class="mt-4 text-stone-600" data-i18n-html="land_p">FarmGov AI compares your farm profile with government
+            agricultural programmes.</p>
+          <ol class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-3"><span
+                class="h-7 w-7 shrink-0 rounded-full bg-brand-600 text-white flex items-center justify-center"><i
+                  data-lucide="user" class="h-4 w-4"></i></span><span data-i18n-html="land_s1">Create a profile</span></li>
+            <li class="flex gap-3"><span
+                class="h-7 w-7 shrink-0 rounded-full bg-brand-600 text-white flex items-center justify-center"><i
+                  data-lucide="shield-check" class="h-4 w-4"></i></span><span data-i18n-html="land_s2">See your matches</span></li>
+            <li class="flex gap-3"><span
+                class="h-7 w-7 shrink-0 rounded-full bg-brand-600 text-white flex items-center justify-center"><i
+                  data-lucide="bookmark-check" class="h-4 w-4"></i></span><span data-i18n-html="land_s3">Save and apply</span></li>
+          </ol>
+          <p class="mt-6 text-xs text-stone-500 flex items-start gap-2"><i data-lucide="info"
+              class="h-4 w-4 shrink-0 mt-0.5"></i><span data-i18n="not_official">Independent demo prototype. Not an
+              official Kwara State Government website.</span></p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 p-6">
+          <div class="flex items-center gap-3">
+            <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+              class="h-12 w-12 rounded-full object-contain bg-white border border-stone-200" />
+            <h2 class="text-xl font-bold text-brand-900" data-i18n="login_title">Login / Create Account</h2>
+          </div>
+          <p class="text-xs mt-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg px-3 py-2"
+            data-i18n="login_demo">Demo mode — any email and password works. Nothing is sent to a server.</p>
+          <div class="mt-4 grid grid-cols-2 gap-1 p-1 bg-stone-100 rounded-xl" role="tablist">
+            <button type="button" id="tab-login-email" data-login-tab="email" role="tab"
+              class="inline-flex items-center justify-center gap-1.5 text-sm font-semibold rounded-lg py-2 px-2">
+              <i data-lucide="mail" class="h-4 w-4"></i><span data-i18n="tab_email">Login with Email</span></button>
+            <button type="button" id="tab-login-phone" data-login-tab="phone" role="tab"
+              class="inline-flex items-center justify-center gap-1.5 text-sm font-semibold rounded-lg py-2 px-2">
+              <i data-lucide="phone" class="h-4 w-4"></i><span data-i18n="tab_phone">Login with Phone Number</span></button>
+          </div>
+          <form id="login-form" class="mt-4 space-y-4" novalidate>
+            <div id="login-email-wrap">
+              <label for="login-email" class="block text-sm font-medium mb-1" data-i18n="email">Email</label>
+              <input id="login-email" type="email" class="field" placeholder="farmer@example.com" autocomplete="off" />
+              <p id="login-email-err" class="err hidden"></p>
+            </div>
+            <div id="login-phone-wrap" class="hidden">
+              <label for="login-phone" class="block text-sm font-medium mb-1" data-i18n="phone">Phone number</label>
+              <input id="login-phone" type="tel" inputmode="tel" class="field" data-i18n-ph="phone_ph" placeholder="e.g. 08012345678" autocomplete="off" />
+              <p id="login-phone-err" class="err hidden"></p>
+            </div>
+            <div>
+              <label for="login-password" class="block text-sm font-medium mb-1" data-i18n="password">Password</label>
+              <input id="login-password" type="password" class="field" data-i18n-ph="pw_ph" placeholder="Any password" autocomplete="off" />
+              <p id="login-password-err" class="err hidden"></p>
+            </div>
+            <button type="submit"
+              class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl py-2.5 transition inline-flex items-center justify-center gap-2"><span
+                data-i18n="continue">Continue</span><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section id="page-profile" class="page">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex items-center gap-3">
+          <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+            class="h-12 w-12 rounded-full object-contain bg-white border border-stone-200" />
+          <h1 id="profile-title" class="text-2xl font-bold text-brand-900">Set up your farmer profile</h1>
+        </div>
+        <p class="text-sm text-stone-600 mt-2" data-i18n="prof_sub">We use this to check which programmes you may
+          qualify for. Stored only in your browser.</p>
+        <div id="profile-progress" class="mt-3"></div>
+        <div class="mt-3 bg-red-50 border border-red-200 text-red-800 text-sm rounded-xl px-4 py-3 flex gap-2">
+          <i data-lucide="triangle-alert" class="h-5 w-5 shrink-0"></i>
+          <span data-i18n-html="prof_warn"><b>Demo warning:</b> do not enter your real NIN or real personal data.</span>
+        </div>
+        <form id="profile-form"
+          class="mt-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-5 grid sm:grid-cols-2 gap-4" novalidate>
+          <div class="sm:col-span-2">
+            <label for="p-fullName" class="block text-sm font-medium mb-1" data-i18n="f_fullName">Full name *</label>
+            <input id="p-fullName" class="field" placeholder="e.g. Demo Farmer" />
+          </div>
+          <div>
+            <label for="p-phone" class="block text-sm font-medium mb-1" data-i18n="f_phone">Phone *</label>
+            <input id="p-phone" class="field" inputmode="tel" placeholder="e.g. 08000000000" />
+          </div>
+          <div>
+            <label for="p-age" class="block text-sm font-medium mb-1" data-i18n="f_age">Age (optional)</label>
+            <input id="p-age" type="number" min="14" max="100" class="field" placeholder="e.g. 32" />
+          </div>
+          <div>
+            <label for="p-lga" class="block text-sm font-medium mb-1" data-i18n="f_lga">Location (LGA) *</label>
+            <select id="p-lga" class="field"></select>
+          </div>
+          <div>
+            <label for="p-farmSize" class="block text-sm font-medium mb-1" data-i18n="f_farmSize">Farm size (hectares) *</label>
+            <input id="p-farmSize" type="number" min="0" step="0.1" class="field" placeholder="e.g. 2.5" />
+          </div>
+          <div>
+            <label for="p-farmType" class="block text-sm font-medium mb-1" data-i18n="f_farmType">Type of farming *</label>
+            <select id="p-farmType" class="field">
+              <option value="" data-i18n="select">Select…</option>
+              <option value="crop" data-i18n="crop">Crop</option>
+              <option value="livestock" data-i18n="livestock">Livestock</option>
+              <option value="fish" data-i18n="fish">Fish</option>
+              <option value="mixed" data-i18n="mixed">Mixed</option>
+            </select>
+          </div>
+          <div>
+            <label for="p-experience" class="block text-sm font-medium mb-1" data-i18n="f_experience">Years of experience *</label>
+            <input id="p-experience" type="number" min="0" max="80" class="field" placeholder="e.g. 4" />
+          </div>
+          <div>
+            <label for="p-nin" class="block text-sm font-medium mb-1" data-i18n="f_nin">NIN (demo only, optional)</label>
+            <input id="p-nin" class="field" inputmode="numeric" maxlength="11" data-i18n-ph="nin_ph" placeholder="11 digits, made-up" />
+          </div>
+          <div>
+            <label for="p-cooperative" class="block text-sm font-medium mb-1" data-i18n="f_coop">In a cooperative / state scheme? *</label>
+            <select id="p-cooperative" class="field">
+              <option value="" data-i18n="select">Select…</option>
+              <option value="yes" data-i18n="yes">Yes</option>
+              <option value="no" data-i18n="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="p-language" class="block text-sm font-medium mb-1" data-i18n="f_lang">Preferred language</label>
+            <select id="p-language" class="field"></select>
+          </div>
+          <p id="profile-err" class="err sm:col-span-2 hidden"></p>
+          <div class="sm:col-span-2 flex gap-3">
+            <button type="submit"
+              class="bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl px-5 py-2.5 inline-flex items-center gap-2"><i
+                data-lucide="save" class="h-4 w-4"></i><span data-i18n="save_profile">Save profile</span></button>
+            <a id="profile-cancel" href="#/dashboard" data-i18n="cancel"
+              class="hidden px-5 py-2.5 rounded-xl border border-stone-300 font-medium">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="page-dashboard" class="page">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+            class="h-14 w-14 rounded-full object-contain bg-white border border-stone-200 shadow-sm" />
+          <div>
+            <h1 id="dash-greeting" class="text-2xl sm:text-3xl font-bold text-brand-900"></h1>
+            <p class="text-sm text-stone-600 mt-1" data-i18n="dash_sub">Here are the programmes matched against your profile.</p>
+          </div>
+        </div>
+        <a href="#/profile"
+          class="text-sm font-medium border border-stone-300 bg-white rounded-xl px-4 py-2 hover:bg-stone-100 inline-flex items-center gap-2"><i
+            data-lucide="pencil" class="h-4 w-4"></i><span data-i18n="edit_profile">Edit profile</span></a>
+      </div>
+      <div id="dash-progress" class="mt-4 max-w-xl"></div>
+      <div id="dash-chips" class="flex flex-wrap gap-2 mt-4"></div>
+
+      <div id="dash-stats" class="grid grid-cols-3 gap-3 mt-5"></div>
+
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+        <div id="dash-tabs" class="flex flex-wrap gap-2"></div>
+        <div class="relative sm:max-w-xs w-full">
+          <i data-lucide="search" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"></i>
+          <input id="dash-search" type="search" class="field pl-9" data-i18n-ph="search_ph" placeholder="Search programmes…" />
+        </div>
+      </div>
+
+      <div id="dash-list" class="mt-5 grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============ MY LIST ============ -->
+    <section id="page-list" class="page">
+      <h1 class="text-2xl font-bold text-brand-900 flex items-center gap-2"><i data-lucide="bookmark"
+          class="h-6 w-6"></i><span data-i18n="list_title">My List</span></h1>
+      <p class="text-sm text-stone-600 mt-1" data-i18n="list_sub">Opportunities you saved. Eligibility is based on your current profile.</p>
+      <div id="list-items" class="mt-5 grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============ MY APPLICATIONS ============ -->
+    <section id="page-apps" class="page">
+      <h1 class="text-2xl font-bold text-brand-900 flex items-center gap-2"><i data-lucide="send"
+          class="h-6 w-6"></i><span data-i18n="apps_title">My Applications</span></h1>
+      <p class="text-sm text-stone-600 mt-1" data-i18n="apps_sub">Track the programmes you applied for. Statuses are simulated in this demo.</p>
+      <div id="apps-items" class="mt-5 grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ============ CHECK AN OPPORTUNITY ============ -->
+    <section id="page-check" class="page">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3">
+          <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+            class="h-12 w-12 rounded-full object-contain bg-white border border-stone-200" />
+          <h1 class="text-2xl font-bold text-brand-900" data-i18n="check_title">Check an opportunity</h1>
+        </div>
+        <p class="text-sm text-stone-600 mt-2" data-i18n="check_sub">Paste the rules or text of a grant you found.
+          FarmGov AI looks for common requirements and compares them with your profile.</p>
+        <p class="text-xs text-stone-500 mt-1" data-i18n="check_note">Demo feature: simple keyword matching, not a legal
+          ruling. Always confirm with the provider.</p>
+        <textarea id="check-text" rows="8" class="field mt-4" data-i18n-ph="check_ph" placeholder="Paste grant text here…"></textarea>
+        <div class="mt-3 flex flex-wrap gap-3">
+          <button id="check-run"
+            class="bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl px-5 py-2.5 inline-flex items-center gap-2"><i
+              data-lucide="shield-check" class="h-4 w-4"></i><span data-i18n="check_btn">Check eligibility</span></button>
+          <button id="check-example"
+            class="border border-stone-300 bg-white rounded-xl px-5 py-2.5 font-medium hover:bg-stone-100 inline-flex items-center gap-2"><i
+              data-lucide="clipboard-paste" class="h-4 w-4"></i><span data-i18n="paste_example">Paste example</span></button>
+          <button id="check-clear"
+            class="border border-stone-300 bg-white rounded-xl px-5 py-2.5 font-medium hover:bg-stone-100 inline-flex items-center gap-2"><i
+              data-lucide="eraser" class="h-4 w-4"></i><span data-i18n="clear">Clear</span></button>
+        </div>
+        <div id="check-result" class="mt-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Details modal -->
+  <div id="modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
+    role="dialog" aria-modal="true">
+    <div id="modal-body"
+      class="bg-white w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-6"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="hidden-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-sm rounded-xl px-4 py-2 shadow-lg">
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-xs text-stone-500 text-center space-y-2">
+      <img src="assets/kwara-logo.jpeg" alt="Kwara State Government logo"
+        class="h-10 w-10 rounded-full object-contain bg-white border border-stone-200 mx-auto" />
+      <p data-i18n-html="foot1"><b>FarmGov AI</b> — hackathon prototype built with an AI agent. Demo data only; all
+        programmes are fictional and inspired by real schemes.</p>
+      <p data-i18n="foot2">Not official government advice. Always confirm with your local agriculture office.</p>
+      <p data-i18n="foot3">The Kwara State logo is used for demonstration only; this prototype is not affiliated with or endorsed by the Kwara State Government.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/data-kwara.js"></script>
+  <script src="js/data-federal.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-en.js"></script>
+  <script src="js/i18n-yo.js"></script>
+  <script src="js/i18n-ha.js"></script>
+  <script src="js/i18n-ig.js"></script>
+  <script src="js/i18n-pcm.js"></script>
+  <script src="js/i18n2-en.js"></script>
+  <script src="js/i18n2-yo.js"></script>
+  <script src="js/i18n2-ha.js"></script>
+  <script src="js/i18n2-ig.js"></script>
+  <script src="js/i18n2-pcm.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/eligibility.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-modal.js"></script>
+  <script src="js/completion.js"></script>
+  <script src="js/applications.js"></script>
+  <script src="js/chat-intents.js"></script>
+  <script src="js/chat-voice.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/apps-view.js"></script>
+  <script src="js/apps-wire.js"></script>
+  <script src="js/check-rules.js"></script>
+  <script src="js/check.js"></script>
+  <script src="js/views.js"></script>
+</body>
+
+</html>
